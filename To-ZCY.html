@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To：张晨雨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #f9f9f9;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica Rounded', Arial, sans-serif;
+        }
+        .popup {
+            position: absolute;
+            padding: 12px 20px;
+            border-radius: 30px;
+            color: #333;
+            font-size: 14px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            animation: fadeIn 0.5s ease-out, float 4s ease-in-out infinite;
+            z-index: 10;
+            max-width: 70%;
+            opacity: 0.9;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 0.9; transform: scale(1); }
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        .title {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #6a994e;
+            font-size: 20px;
+            font-weight: bold;
+            text-shadow: 0 2px 8px rgba(106,153,78,0.2);
+            z-index: 100;
+            background: rgba(255,255,255,0.8);
+            padding: 8px 20px;
+            border-radius: 50px;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        const warmTexts = [
+            "你值得世间所有的温柔",
+            "今天也要好好爱自己呀",
+            "别担心，一切都会好起来的",
+            "你笑起来的样子真好看",
+            "吃饭别挑食，蔬菜肉都吃点，身体才能棒棒的",
+            "慢慢来，你已经很棒了",
+            "生活虽苦，但你很甜",
+            "愿你被世界温柔以待",
+            "你的存在，本身就很有意义",
+            "累了就歇会儿，不着急",
+            "你超可爱的",
+            "每天都要元气满满呀",
+            "困难只是暂时的，坚持住",
+            "你值得被认真对待",
+            "好好吃饭，好好睡觉，好好生活",
+            "开心最重要，别想太多",
+            "你比你想象中更勇敢",
+            "愿你每天都有小幸运",
+            "做自己就好，不必讨好别人",
+            "阳光总会照亮你的路",
+            "你很棒，真的很棒",
+            "要一直保持善良和热爱",
+            "难过的时候就哭出来，没关系",
+            "你值得拥有所有美好的东西",
+            "今天的你也在努力发光呀",
+            "别否定自己，你真的很好",
+            "愿你被爱包围，温暖相伴",
+            "生活需要仪式感，给自己点甜",
+            "你是独一无二的宝藏",
+            "即使平凡，也可以活得精彩",
+            "照顾好自己，比什么都重要",
+            "愿你眼中有光，心中有爱",
+            "小小的进步，也是大大的收获",
+            "不完美才是人生常态呀",
+            "你值得别人为你付出真心",
+            "今天也要带着笑容出发",
+            "黑暗总会过去，光明总会到来",
+            "你的努力，总会被看见",
+            "愿你每天都有好心情",
+            "做个温柔又有力量的人",
+            "别给自己太大压力，尽力就好",
+            "你值得被全世界偏爱",
+            "生活偶尔糟糕，但也有小美好",
+            "相信自己，你可以的",
+            "愿你被时光温柔以待",
+            "你笑起来，整个世界都亮了",
+            "好好爱自己，别人才会爱你",
+            "每一个平凡的日子都值得珍惜",
+            "你真的很优秀，要自信一点",
+            "你的温柔，是治愈一切的良药",
+            "慢慢走，沿途皆是风景",
+            "出门记得看天气预报，提前准备好雨具或防晒",
+            "愿你永远保持童心，永远快乐",
+            "简单的幸福，就是和你有关的一切",
+            "天凉了，记得把厚外套翻出来，别硬扛着冻自己",
+            "你让平凡的日子变得闪闪发光",
+            "疲惫的时候，我会一直陪着你",
+            "你的善良，值得被温柔以待",
+            "愿你三冬暖，春不寒",
+            "有你在，每天都是好日子",
+            "下雨天出门带好伞，别淋雨，不然容易感冒",
+            "洗澡记得关窗哦",
+            "要早睡，少熬夜",
+        ];
+
+        const colors = [
+            'linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%)', // 浅绿
+            'linear-gradient(135deg, #e8f5e9 0%, #d4edda 100%)', // 淡绿
+            'linear-gradient(135deg, #f0f8fb 0%, #e8f4f8 100%)', // 浅蓝绿
+            'linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%)', // 浅黄
+            'linear-gradient(135deg, #fff8e1 0%, #fff3cd 100%)', // 淡黄
+            'linear-gradient(135deg, #fffaf0 0%, #fff8e1 100%)', // 米黄
+            'linear-gradient(135deg, #fef7fb 0%, #fdf2f8 100%)', // 浅粉
+            'linear-gradient(135deg, #fcf1f7 0%, #fef7fb 100%)', // 淡粉
+            'linear-gradient(135deg, #faf0f5 0%, #fcf1f7 100%)', // 粉白
+            'linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%)', // 浅紫
+            'linear-gradient(135deg, #f3e8ff 0%, #f5f3ff 100%)', // 淡紫
+            'linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%)', // 浅紫蓝
+            'linear-gradient(135deg, #f0e7ff 0%, #ede9fe 100%)', // 紫白
+            'linear-gradient(135deg, #e6f7e6 0%, #d4edda 100%)', // 嫩绿
+            'linear-gradient(135deg, #fff2e6 0%, #ffe8cc 100%)', // 浅橙黄
+            'linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%)', // 柔粉
+            'linear-gradient(135deg, #f3e5f5 0%, #ce93d8 100%)', // 淡紫粉
+            'linear-gradient(135deg, #e8f5e9 0%, #a5d6a7 100%)', // 清新绿
+            'linear-gradient(135deg, #fff8e1 0%, #ffcc80 100%)', // 暖黄
+            'linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%)'  // 米白
+        ];
+
+        let popupCount = 0;
+        const maxPopups = 520; // 最多520个弹窗
+        let popupInterval;
+
+        // 生成随机位置（优化位置算法，避免过度重叠）
+        function getRandomPosition() {
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            // 扩大可生成范围，让弹窗更均匀分布
+            const x = Math.random() * (windowWidth - 160) + 10;
+            const y = Math.random() * (windowHeight - 80) + 10;
+            return { x, y };
+        }
+
+        // 创建单个弹窗
+        function createPopup() {
+            if (popupCount >= maxPopups) {
+                clearInterval(popupInterval);
+                return;
+            }
+
+            const popup = document.createElement('div');
+            popup.className = 'popup';
+            
+            // 随机选择文案和颜色
+            const randomText = warmTexts[Math.floor(Math.random() * warmTexts.length)];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            popup.style.background = randomColor;
+            popup.textContent = randomText;
+            
+            // 随机位置
+            const position = getRandomPosition();
+            popup.style.left = `${position.x}px`;
+            popup.style.top = `${position.y}px`;
+            
+            // 随机轻微旋转角度，增加自然感
+            const rotateAngle = (Math.random() - 0.5) * 6;
+            popup.style.transform = `rotate(${rotateAngle}deg)`;
+            
+            // 添加到页面
+            document.body.appendChild(popup);
+            popupCount++;
+        }
+
+        // 页面加载完成后自动开始弹出弹窗
+        window.onload = function() {
+            // 立即创建第一个弹窗，然后每隔150毫秒创建一个，快速铺满屏幕
+            createPopup();
+            popupInterval = setInterval(createPopup, 170);
+        };
+
+        // 适配窗口大小变化
+        window.addEventListener('resize', () => {
+            // 窗口变化时可重新调整弹窗位置（可选，如需优化可取消注释）
+            // const popups = document.querySelectorAll('.popup');
+            // popups.forEach(popup => {
+            //     const position = getRandomPosition();
+            //     popup.style.left = `${position.x}px`;
+            //     popup.style.top = `${position.y}px`;
+            // });
+        });
+    </script>
+</body>
+</html>
